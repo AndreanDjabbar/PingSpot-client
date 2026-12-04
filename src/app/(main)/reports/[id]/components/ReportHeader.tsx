@@ -10,6 +10,7 @@ import { useUserProfileStore } from '@/stores/user.store';
 import { useConfirmationModalStore, useOptionsModalStore } from '@/stores/modal.store';
 import { getImageURL } from '@/utils/image';
 import { getFormattedDate } from '@/utils/format';
+import { shareReport } from '@/utils/reportShare';
 import { IReport } from '@/types/common/report';
 import { OptionItem } from '@/types/common/global';
 
@@ -30,26 +31,12 @@ export const ReportHeader: React.FC<ReportHeaderProps> = ({
     const openOptionsModal = useOptionsModalStore((s) => s.openOptionsModal);
     const isReportOwner = userProfile ? Number(userProfile.userID) === report.userID : false;
 
-    const handleShare = async (reportId: number, reportTitle: string) => {
-        try {
-            const shareUrl = `${window.location.origin}/reports/${reportId}`;
-            if (navigator.share) {
-                await navigator.share({
-                    title: reportTitle,
-                    text: t('share.text'),
-                    url: shareUrl
-                });
-            } else {
-                await navigator.clipboard.writeText(shareUrl);
-                alert(t('share.copied_alert'));
-            }
-        } catch (error) {
-            console.error('Error sharing:', error);
-        }
+    const handleShare = async () => {
+        await shareReport(report, t('share.text'), t('share.copied_alert'));
     };
 
     const opts: OptionItem[] = [
-        { label: t('menu.share.label'), description: t('menu.share.description'), icon: <FaShare size={14} />, onClick: () => handleShare(report?.id || 0, report?.reportTitle || "") }
+        { label: t('menu.share.label'), description: t('menu.share.description'), icon: <FaShare size={14} />, onClick: handleShare }
     ];
 
     const onDeleteClick = (reportID: number) => {

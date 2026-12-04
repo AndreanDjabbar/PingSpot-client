@@ -35,6 +35,7 @@ import { HeaderSection } from '@/components/layouts/HeaderSection';
 import { Button } from '@/components/UI/Button';
 import { ErrorSection } from '@/components/feedback/ErrorSection';
 import { EmptyState } from '@/components/feedback/EmptyState';
+import { shareReport } from '@/utils/reportShare';
 
 const ReportsPage = () => {
     const t = useTranslations('report');
@@ -479,22 +480,16 @@ const ReportsPage = () => {
     };
 
 
-    const handleShare = async (reportId: number, reportTitle: string) => {
-        try {
-            const shareUrl = `${window.location.origin}/reports/${reportId}`;
-            if (navigator.share) {
-                await navigator.share({
-                    title: reportTitle,
-                    text: t('share.text'),
-                    url: shareUrl
-                });
-            } else {
-                await navigator.clipboard.writeText(shareUrl);
-                alert(t('share.copied'));
-            }
-        } catch (error) {
-            console.error('Error sharing:', error);
-        }
+    const handleShare = async (
+        reportId: number,
+        reportTitle: string,
+        reportDescription: string
+    ) => {
+        await shareReport(
+            { id: reportId, reportTitle, reportDescription },
+            t('share.text'),
+            t('share.copied')
+        );
     };
 
     useErrorToast(
@@ -813,7 +808,11 @@ const ReportsPage = () => {
                             onLike={() => handleLike(selectedReport.id)}
                             onDislike={() => handleDislike(selectedReport.id)}
                             onSave={() => handleSave(selectedReport.id, !selectedReport.reportSaved?.save)}
-                            onShare={() => handleShare(selectedReport.id, selectedReport.reportTitle)}
+                            onShare={() => handleShare(
+                                selectedReport.id,
+                                selectedReport.reportTitle,
+                                selectedReport.reportDescription
+                            )}
                             onStatusVote={(voteType) => handleStatusVote(selectedReport.id, voteType)}
                             commentsLoading={commentsLoading}
                             onLoadMoreComments={fetchNextComments}

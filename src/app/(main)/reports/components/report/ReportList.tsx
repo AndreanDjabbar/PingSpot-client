@@ -8,7 +8,7 @@ interface ReportListProps {
     onRemove: (reportId: number) => void;
     onSave: (reportId: number, save: boolean) => void;
     onComment: (reportId: number) => void;
-    onShare: (reportId: number, reportTitle: string) => void;
+    onShare: (reportId: number, reportTitle: string, reportDescription: string) => void;
     onStatusVote: (reportId: number, voteType: 'RESOLVED' | 'NOT_RESOLVED' | 'NEUTRAL') => void;
 }
 

@@ -33,7 +33,7 @@ interface ReportCardProps {
     onRemove?: (reportId: number) => void;
     onSave?: (reportId: number, saved: boolean) => void;
     onComment?: (reportId: number) => void;
-    onShare: (reportId: number, reportTitle: string) => void;
+    onShare: (reportId: number, reportTitle: string, reportDescription: string) => void;
     onStatusVote?: (reportId: number, voteType: 'RESOLVED' | 'NOT_RESOLVED' | 'NEUTRAL') => void;
     enableOptions?: boolean;
     enableInformation?: boolean;
@@ -78,7 +78,7 @@ const ReportCard: React.FC<ReportCardProps> = ({
     
 
     const opts: OptionItem[] = [
-        { label: t('report_card.options.share.label'), description: t('report_card.options.share.description'), icon: <FaShare size={14} />, onClick: () => onShare(report?.id || 0, report?.reportTitle || "") }
+        { label: t('report_card.options.share.label'), description: t('report_card.options.share.description'), icon: <FaShare size={14} />, onClick: () => onShare(report?.id || 0, report?.reportTitle || "", report?.reportDescription || "") }
     ];
 
     const images = getReportImages(
@@ -353,7 +353,7 @@ const ReportCard: React.FC<ReportCardProps> = ({
                     onDislike={() => onDislike!(report.id)}
                     onSave={() => onSave!(report.id, !report.reportSaved?.save)}
                     onComment={onComment ? () => onComment(report.id) : undefined}
-                    onShare={() => onShare(report.id, report.reportTitle)}
+                    onShare={() => onShare(report.id, report.reportTitle, report.reportDescription)}
                 />
             </div>
 

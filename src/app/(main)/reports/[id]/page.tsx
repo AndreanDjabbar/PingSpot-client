@@ -36,6 +36,7 @@ import { IReportComment, IReportImage, ReportType } from '@/types/common/report'
 import { HeaderSection } from '@/components/layouts/HeaderSection';
 import { ErrorSection } from '@/components/feedback/ErrorSection';
 import { Loading } from '@/components/feedback/Loading';
+import { shareReport } from '@/utils/reportShare';
 
 const getReportImages = (images: IReportImage): string[] => {
     if (!images) return [];
@@ -275,6 +276,15 @@ const ReportDetailPage = () => {
     const handleRemoveReport = (reportId: number) => {
         deleteReport({ reportID: reportId });
     }
+
+    const handleShare = async () => {
+        if (!report) return;
+        await shareReport(
+            report,
+            t('component.report_header.share.text'),
+            t('component.report_header.share.copied_alert')
+        );
+    };
 
     const handleVote = async (voteType: 'RESOLVED' | 'NOT_RESOLVED' | 'ON_PROGRESS') => {
         if (isFreshReportLoading || isReportResolved) return;
@@ -572,7 +582,7 @@ const ReportDetailPage = () => {
                                                 document.getElementById('commentContent')?.focus();
                                             }, 300);
                                         }}
-                                        onShare={() => console.log('Share')}
+                                        onShare={handleShare}
                                     />
                                 </div>
                             </div>
